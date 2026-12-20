@@ -1,0 +1,133 @@
+[
+  {
+    "id": "ayesha-khan",
+    "name": "Ayesha Khan",
+    "circle": "Inner circle",
+    "relationship": "Best friend",
+    "city": "Islamabad",
+    "birthday": "03-14",
+    "lastContact": "2026-12-17",
+    "contactEveryDays": 7,
+    "howWeMet": "Sat next to each other in first-semester programming class.",
+    "interests": ["Photography", "Chai spots", "Sci-fi novels"],
+    "notes": "Prefers voice notes over long texts. Preparing for her internship interviews in January.",
+    "memories": [
+      "Late-night debugging session before the first lab demo",
+      "Day trip to Saidpur village after finals",
+      "Surprise birthday cake in the library lawn"
+    ]
+  },
+  {
+    "id": "hamza-malik",
+    "name": "Hamza Malik",
+    "circle": "Close friends",
+    "relationship": "Childhood friend",
+    "city": "Lahore",
+    "birthday": "01-02",
+    "lastContact": "2026-11-20",
+    "contactEveryDays": 21,
+    "howWeMet": "Lived on the same street growing up.",
+    "interests": ["Cricket", "Gaming", "Street food"],
+    "notes": "Moved for a new job in November. Ask how the new office is going.",
+    "memories": [
+      "Gully cricket tournament we almost won",
+      "Road trip to Murree in the rain"
+    ]
+  },
+  {
+    "id": "mahnoor-sheikh",
+    "name": "Mahnoor Sheikh",
+    "circle": "Close friends",
+    "relationship": "Study partner",
+    "city": "Islamabad",
+    "birthday": "12-28",
+    "lastContact": "2026-12-05",
+    "contactEveryDays": 14,
+    "howWeMet": "Paired up for the database systems group project.",
+    "interests": ["Baking", "Hiking", "Data science"],
+    "notes": "Birthday is right after the semester break. Owes me a banana bread recipe.",
+    "memories": [
+      "Finishing the DBMS project at 4 a.m.",
+      "Margalla hike where we got lost on Trail 5"
+    ]
+  },
+  {
+    "id": "bilal-ahmed",
+    "name": "Bilal Ahmed",
+    "circle": "Friends",
+    "relationship": "Cricket teammate",
+    "city": "Peshawar",
+    "birthday": "06-09",
+    "lastContact": "2026-10-30",
+    "contactEveryDays": 30,
+    "howWeMet": "Joined the same university cricket team.",
+    "interests": ["Cricket", "Fitness", "Cars"],
+    "notes": "Has not replied since the match photos. Send a message about next season.",
+    "memories": [
+      "Inter-university quarter final win",
+      "Post-match biryani after the rain delay"
+    ]
+  },
+  {
+    "id": "zara-iqbal",
+    "name": "Zara Iqbal",
+    "circle": "Inner circle",
+    "relationship": "Cousin",
+    "city": "Karachi",
+    "birthday": "09-21",
+    "lastContact": "2026-12-19",
+    "contactEveryDays": 7,
+    "howWeMet": "Family. We grew up spending every summer together.",
+    "interests": ["Art", "Baking", "Podcasts"],
+    "notes": "Starting a design degree next semester. Encourage her portfolio.",
+    "memories": [
+      "Summer evenings on the roof in Karachi",
+      "Eid mehndi nights"
+    ]
+  },
+  {
+    "id": "usman-raza",
+    "name": "Usman Raza",
+    "circle": "Friends",
+    "relationship": "Hostel roommate",
+    "city": "Multan",
+    "birthday": "11-03",
+    "lastContact": "2026-12-10",
+    "contactEveryDays": 30,
+    "howWeMet": "Assigned to the same hostel room in first year.",
+    "interests": ["Football", "Cooking", "Mobile apps"],
+    "notes": "Cooks great karahi. Visit him when passing through Multan.",
+    "memories": [
+      "Hostel kitchen midnight noodles",
+      "Football tournament on the dusty ground"
+    ]
+  },
+  {
+    "id": "hira-nadeem",
+    "name": "Hira Nadeem",
+    "circle": "Acquaintances",
+    "relationship": "Internship colleague",
+    "city": "Lahore",
+    "birthday": "02-25",
+    "lastContact": "2026-09-15",
+    "contactEveryDays": 90,
+    "howWeMet": "Worked on the same team during a summer internship.",
+    "interests": ["UI design", "Travel", "Coffee"],
+    "notes": "Offered to refer me to her company. Send a thank-you and an update.",
+    "memories": ["Team lunch on the last day of the internship"]
+  },
+  {
+    "id": "faisal-mehmood",
+    "name": "Sir Faisal Mehmood",
+    "circle": "Acquaintances",
+    "relationship": "Mentor",
+    "city": "Islamabad",
+    "birthday": "08-19",
+    "lastContact": "2026-11-28",
+    "contactEveryDays": 60,
+    "howWeMet": "My course instructor, later my project advisor.",
+    "interests": ["Distributed systems", "Chess"],
+    "notes": "Share progress on the final year project before the proposal deadline.",
+    "memories": ["Advice about choosing a final year project topic"]
+  }
+]
