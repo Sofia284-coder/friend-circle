@@ -27,7 +27,7 @@ export default function HomePage() {
   return (
     <>
       <section className="intro">
-        <h1>Hello, {owner}. Who have you not talked to lately?</h1>
+        <h1>Hello, {owner}. Who do you want to talk to today?</h1>
         <p className="lead">
           Circle keeps your friendships in one place: when you last spoke,
           what is going on in their life, and whose birthday is coming up.
