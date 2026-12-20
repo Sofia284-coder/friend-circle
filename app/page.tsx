@@ -1,69 +1,86 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import {
+  getAllFriends,
+  daysOverdue,
+  daysUntilBirthday,
+  formatBirthday,
+  plural,
+} from "@/lib/friends";
+import Avatar from "@/components/Avatar";
 
-export default function Home() {
+// Reads the environment variable and today's date on every request.
+export const dynamic = "force-dynamic";
+
+export default function HomePage() {
+  // Server-only environment variable (set in .env.local and in Vercel).
+  const owner = process.env.CIRCLE_OWNER_NAME || "friend";
+
+  const friends = getAllFriends();
+  const due = friends
+    .filter((f) => daysOverdue(f) > 0)
+    .sort((a, b) => daysOverdue(b) - daysOverdue(a));
+  const nextBirthday = [...friends].sort(
+    (a, b) => daysUntilBirthday(a.birthday) - daysUntilBirthday(b.birthday)
+  )[0];
+  const birthdayIn = daysUntilBirthday(nextBirthday.birthday);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="intro">
+        <h1>Hello, {owner}. Who have you not talked to lately?</h1>
+        <p className="lead">
+          Circle keeps your friendships in one place: when you last spoke,
+          what is going on in their life, and whose birthday is coming up.
+        </p>
+        <p>
+          <Link href="/reminders" className="button">
+            See who to reach out to
+          </Link>
+        </p>
+      </section>
+
+      <section className="stats" aria-label="Summary">
+        <div className="stat">
+          <p className="stat-value">{friends.length}</p>
+          <p className="stat-label">people in your circle</p>
+        </div>
+        <div className="stat">
+          <p className="stat-value">{due.length}</p>
+          <p className="stat-label">waiting to hear from you</p>
+        </div>
+        <div className="stat">
+          <p className="stat-value">{birthdayIn}</p>
+          <p className="stat-label">
+            {birthdayIn === 1 ? "day" : "days"} until {nextBirthday.name}&apos;s
+            birthday ({formatBirthday(nextBirthday.birthday)})
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section>
+        <h2>Most overdue</h2>
+        {due.length === 0 ? (
+          <p className="empty">You are all caught up.</p>
+        ) : (
+          <ul className="simple-list">
+            {due.slice(0, 3).map((f) => (
+              <li key={f.id}>
+                <Link href={`/friends/${f.id}`} className="row-link">
+                  <Avatar name={f.name} circle={f.circle} />
+                  <span>
+                    <strong>{f.name}</strong>
+                    <span className="muted">
+                      {" "}
+                      {plural(daysOverdue(f), "day")} past your {f.contactEveryDays}
+                      -day goal
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
   );
 }
